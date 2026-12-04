@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import { supabaseAdmin } from '@/lib/supabase'
 import type { Candidate, JobListing } from '@/lib/supabase'
 import AdminDashboard from './AdminDashboard'

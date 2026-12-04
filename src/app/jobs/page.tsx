@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import Link from 'next/link'
 import { MapPin, Briefcase, IndianRupee, Users, ArrowRight } from 'lucide-react'
 import { supabaseAdmin } from '@/lib/supabase'

@@ -32,8 +32,8 @@ export default async function JobsPage() {
       <nav className="sticky top-0 z-50 border-b border-gray-100 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <Link href="/">
-            <span className="text-xl font-bold text-indigo-600">Kaam</span>
-            <span className="text-xl font-bold text-gray-900">Seva</span>
+            <span className="text-xl font-bold text-indigo-600">Opsvanta</span>
+            <span className="text-xl font-bold text-gray-900">Placements</span>
           </Link>
           <Link href="/register" className="btn-primary text-sm py-2 px-4">
             Register &amp; Get Placed
@@ -92,7 +92,7 @@ export default async function JobsPage() {
                 )}
 
                 <Link href={`/register?job=${job.id}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-800">
-                  Apply via KaamSeva HR <ArrowRight className="h-4 w-4" />
+                  Apply via Opsvanta HR <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             ))}

@@ -23,17 +23,17 @@ const PLANS = [
   {
     name: 'Basic', price: '₹499', tag: null,
     features: ['Profile listed on platform', 'WhatsApp job alerts', 'Access to job board'],
-    cta: 'Get Started', color: 'border-gray-200',
+    cta: 'Register Free', color: 'border-gray-200',
   },
   {
     name: '1-Year Bond', price: '₹1,499', tag: 'Most Popular',
     features: ['Everything in Basic', '1-year placement guarantee', 'Dedicated HR follow-up', 'Bond certificate issued'],
-    cta: 'Get Bond', color: 'border-indigo-500 ring-2 ring-indigo-100',
+    cta: 'Register Free', color: 'border-indigo-500 ring-2 ring-indigo-100',
   },
   {
     name: 'Priority', price: '₹2,999', tag: null,
     features: ['Everything in Bond plan', '3 job options presented', 'Priority placement within 7 days', 'Phone support from HR'],
-    cta: 'Go Priority', color: 'border-gray-200',
+    cta: 'Register Free', color: 'border-gray-200',
   },
 ]
 
@@ -45,7 +45,7 @@ const STATS = [
 ]
 
 export default function LandingPage() {
-  const wa = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919876543210'
+  const wa = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '917696887737'
 
   return (
     <div className="min-h-screen">

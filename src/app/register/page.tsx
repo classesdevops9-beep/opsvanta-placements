@@ -1,9 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Loader2, CheckCircle2 } from 'lucide-react'
+import { ArrowLeft, Loader2, CheckCircle2, MessageCircle } from 'lucide-react'
+
+const WA_NUMBER = '917696887737'
 
 const JOB_TYPES = [
   'Security Guard', 'Factory Worker', 'Packing / Warehouse', 'Driver',
@@ -43,10 +44,10 @@ const INITIAL: FormData = {
 }
 
 export default function RegisterPage() {
-  const router = useRouter()
   const [form, setForm] = useState<FormData>(INITIAL)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [submitted, setSubmitted] = useState(false)
 
   function set(field: keyof FormData, value: string) {
     setForm((prev) => ({ ...prev, [field]: value }))
@@ -87,12 +88,47 @@ export default function RegisterPage() {
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Registration failed')
-      router.push(`/payment?id=${data.id}`)
+
+      // Open WhatsApp with pre-filled message
+      const msg = encodeURIComponent(
+        `Hi Opsvanta Placements! I just registered.\n\nName: ${form.name}\nPhone: ${form.phone}\nCity: ${form.city}\nJob Types: ${form.job_types.join(', ')}\nExperience: ${form.experience || 'Not specified'}\n\nPlease help me find a job.`
+      )
+      window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank')
+      setSubmitted(true)
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
     } finally {
       setLoading(false)
     }
+  }
+
+  if (submitted) {
+    return (
+      <div className="min-h-screen bg-gray-50 px-4 py-10">
+        <div className="mx-auto max-w-xl text-center">
+          <div className="card py-12">
+            <div className="mb-4 flex justify-center">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+                <CheckCircle2 className="h-9 w-9 text-green-600" />
+              </div>
+            </div>
+            <h1 className="mb-2 text-2xl font-bold">Registration Submitted!</h1>
+            <p className="mb-6 text-gray-500">
+              Your profile has been saved. WhatsApp should have opened — if not, tap the button below to contact our HR team directly.
+            </p>
+            <a
+              href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hi Opsvanta Placements! I just registered.\n\nName: ${form.name}\nPhone: ${form.phone}\nCity: ${form.city}\nJob Types: ${form.job_types.join(', ')}\n\nPlease help me find a job.`)}`}
+              target="_blank" rel="noopener noreferrer"
+              className="btn-primary inline-flex gap-2 bg-green-600 hover:bg-green-700 mb-4">
+              <MessageCircle className="h-5 w-5" /> Open WhatsApp
+            </a>
+            <div className="mt-4">
+              <Link href="/" className="text-sm text-indigo-600 hover:underline">← Back to home</Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -106,11 +142,11 @@ export default function RegisterPage() {
         {/* Header */}
         <div className="mb-8 text-center">
           <Link href="/" className="mb-2 inline-block">
-            <span className="text-xl font-bold text-indigo-600">Kaam</span>
-            <span className="text-xl font-bold text-gray-900">Seva</span>
+            <span className="text-xl font-bold text-indigo-600">Opsvanta</span>
+            <span className="text-xl font-bold text-gray-900"> Placements</span>
           </Link>
           <h1 className="text-2xl font-bold">Create Your Profile</h1>
-          <p className="mt-1 text-sm text-gray-500">Fill in your details to get started — takes 3 minutes</p>
+          <p className="mt-1 text-sm text-gray-500">Fill in your details — our HR team will contact you on WhatsApp within 24 hours</p>
         </div>
 
         <form onSubmit={handleSubmit} className="card space-y-5">
@@ -212,12 +248,14 @@ export default function RegisterPage() {
             <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>
           )}
 
-          <button type="submit" disabled={loading} className="btn-primary w-full py-3.5 text-base">
-            {loading ? <><Loader2 className="h-5 w-5 animate-spin" /> Saving...</> : 'Continue to Payment →'}
+          <button type="submit" disabled={loading} className="btn-primary w-full py-3.5 text-base gap-2">
+            {loading
+              ? <><Loader2 className="h-5 w-5 animate-spin" /> Submitting...</>
+              : <><MessageCircle className="h-5 w-5" /> Submit & Contact on WhatsApp</>}
           </button>
 
           <p className="text-center text-xs text-gray-400">
-            Your information is kept private and secure. We never share your details without your permission.
+            Free to register. Our HR team will call or WhatsApp you within 24 hours with job options.
           </p>
         </form>
       </div>

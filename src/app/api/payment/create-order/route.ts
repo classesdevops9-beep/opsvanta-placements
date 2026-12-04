@@ -1,11 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Razorpay from 'razorpay'
 
-const rzp = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID!,
-  key_secret: process.env.RAZORPAY_KEY_SECRET!,
-})
-
 const PLAN_PRICES: Record<string, number> = {
   basic: 49900,    // ₹499 in paise
   bond: 149900,    // ₹1,499 in paise
@@ -19,6 +14,11 @@ export async function POST(req: NextRequest) {
     if (!candidateId || !plan || !PLAN_PRICES[plan]) {
       return NextResponse.json({ error: 'Invalid plan or candidate' }, { status: 400 })
     }
+
+    const rzp = new Razorpay({
+      key_id: process.env.RAZORPAY_KEY_ID || '',
+      key_secret: process.env.RAZORPAY_KEY_SECRET || '',
+    })
 
     const amount = PLAN_PRICES[plan]
 

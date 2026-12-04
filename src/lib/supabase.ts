@@ -1,14 +1,36 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, SupabaseClient } from '@supabase/supabase-js'
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co'
-const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder-anon-key'
-const service = process.env.SUPABASE_SERVICE_ROLE_KEY || 'placeholder-service-key'
+// Lazy singletons — created on first use, never at import time, so builds succeed without env vars
+let _supabase: SupabaseClient | null = null
+let _supabaseAdmin: SupabaseClient | null = null
 
-export const supabase = createClient(url, anon)
+export function getSupabase() {
+  if (!_supabase) {
+    _supabase = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    )
+  }
+  return _supabase
+}
 
-// Use supabaseAdmin in server-side code and API routes only
-export const supabaseAdmin = createClient(url, service, {
-  auth: { autoRefreshToken: false, persistSession: false },
+export function getSupabaseAdmin() {
+  if (!_supabaseAdmin) {
+    _supabaseAdmin = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      { auth: { autoRefreshToken: false, persistSession: false } },
+    )
+  }
+  return _supabaseAdmin
+}
+
+// Keep named exports for backward compat — these are proxies, not module-level clients
+export const supabase = new Proxy({} as SupabaseClient, {
+  get: (_, prop) => (getSupabase() as never)[prop],
+})
+export const supabaseAdmin = new Proxy({} as SupabaseClient, {
+  get: (_, prop) => (getSupabaseAdmin() as never)[prop],
 })
 
 export type Candidate = {
